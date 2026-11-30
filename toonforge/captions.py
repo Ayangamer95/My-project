@@ -71,7 +71,7 @@ def build(bible: SeriesBible, timeline: Timeline, hook: str, outro: str, out: Pa
         f"Style: Hook,{font},{int(size * 1.45)},{highlight},&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,2,0,1,"
         f"{int(outline * 1.4)},{outline},8,{int(W * 0.06)},{int(W * 0.06)},{int(H * (0.14 if vertical else 0.08))},1",
         f"Style: Outro,{font},{int(size * 1.1)},&H00FFFFFF,&H00FFFFFF,{accent},&H96000000,-1,0,0,0,100,100,1,0,1,"
-        f"{outline},{outline // 2},5,{int(W * 0.06)},{int(W * 0.06)},0,1",
+        f"{outline},{outline // 2},8,{int(W * 0.06)},{int(W * 0.06)},{int(H * (0.12 if vertical else 0.07))},1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
