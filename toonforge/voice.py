@@ -45,6 +45,8 @@ async def _edge_tts(text: str, voice: str, rate: str, pitch: str, mp3: Path) -> 
 def _speak(text: str, voice: str, rate: str, pitch: str, wav: Path) -> list[Word]:
     """Synthesize one line to a 48 kHz mono wav and return word timings."""
     mode = TTS_MODE
+    if mode == "auto" and "edge" in _warned:
+        mode = "espeak" if shutil.which("espeak-ng") else "silent"
     if mode in ("auto", "edge"):
         mp3 = wav.with_suffix(".mp3")
         try:

@@ -71,15 +71,22 @@ def material(name, color, rough=0.5, emission=0.0, metallic=0.0):
         e.color = (1.0, 1.0, 1.0, 1)
         e2 = els.new(0.9)
         e2.color = (1.25, 1.22, 1.15, 1)
-        mul = nt.nodes.new("ShaderNodeMixRGB")
-        mul.blend_type = "MULTIPLY"
-        mul.inputs[0].default_value = 1.0
-        mul.inputs[2].default_value = color
+        try:  # Blender 3.4+: generic Mix node in colour mode
+            mul = nt.nodes.new("ShaderNodeMix")
+            mul.data_type, mul.blend_type = "RGBA", "MULTIPLY"
+            mul.inputs[0].default_value = 1.0
+            in_a, in_b, mul_out = mul.inputs[6], mul.inputs[7], mul.outputs[2]
+        except RuntimeError:
+            mul = nt.nodes.new("ShaderNodeMixRGB")
+            mul.blend_type = "MULTIPLY"
+            mul.inputs[0].default_value = 1.0
+            in_a, in_b, mul_out = mul.inputs[1], mul.inputs[2], mul.outputs[0]
+        in_b.default_value = color
         em = nt.nodes.new("ShaderNodeEmission")
         nt.links.new(diff.outputs[0], s2r.inputs[0])
         nt.links.new(s2r.outputs[0], ramp.inputs[0])
-        nt.links.new(ramp.outputs[0], mul.inputs[1])
-        nt.links.new(mul.outputs[0], em.inputs[0])
+        nt.links.new(ramp.outputs[0], in_a)
+        nt.links.new(mul_out, em.inputs[0])
         nt.links.new(em.outputs[0], out.inputs[0])
     else:
         p = nt.nodes.new("ShaderNodeBsdfPrincipled")

@@ -5,19 +5,28 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 from .config import settings
 
 
 def _font_path() -> str | None:
-    for query in (settings.caption_font, "Montserrat:black", "Impact", "DejaVu Sans:bold"):
+    """A heavy display font: your caption font if installed, else the boldest sans available."""
+    fonts_dir = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+    if fonts_dir.is_dir():
+        for f in sorted(fonts_dir.glob("*.[ot]tf")):
+            return str(f)
+    queries = [settings.caption_font, "Montserrat:black", "Komika Axis", "Impact", "Anton",
+               "Inter:black", "DejaVu Sans:bold", "sans-serif:bold"]
+    for query in queries:
         try:
-            path = subprocess.run(["fc-match", "-f", "%{file}", query], capture_output=True, text=True).stdout.strip()
-            if path:
-                return path
+            out = subprocess.run(["fc-match", "-f", "%{family}|%{file}", query], capture_output=True, text=True).stdout
         except FileNotFoundError:
-            break
+            return None
+        family, _, path = out.partition("|")
+        wanted = query.split(":")[0].split()[0].lower()
+        if path and (wanted in family.lower() or query.startswith("sans-serif")):
+            return path
     return None
 
 
@@ -29,7 +38,7 @@ def _font(size: int):
 def compose(still: Path, text: str, accent: str, out: Path, vertical: bool) -> Path:
     img = Image.open(still).convert("RGB")
     target = (1080, 1920) if vertical else (1280, 720)
-    img = img.resize(target, Image.LANCZOS)
+    img = ImageOps.fit(img, target, Image.LANCZOS, centering=(0.5, 0.45))
     img = ImageEnhance.Color(img).enhance(1.35)
     img = ImageEnhance.Contrast(img).enhance(1.12)
     # vignette
