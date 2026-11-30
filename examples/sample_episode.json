@@ -1,0 +1,21 @@
+{
+  "episode_title": "The Last Slice", "youtube_title": "He Would Do ANYTHING For The Last Slice",
+  "description": "Bloop and Zig fight over the last slice of pizza.\n\n#animation #shorts #comedy",
+  "tags": ["animation", "comedy", "shorts", "pizza"], "hook_text": "THE LAST SLICE", "thumbnail_text": "MY PIZZA!",
+  "thumbnail_scene": 0, "summary": "Bloop and Zig fight over the last slice of pizza; a pigeon wins.",
+  "scenes": [
+    {"location": "kitchen", "time_of_day": "day", "props": ["table", "pizza", "fridge"],
+     "characters": [{"character_id": "bloop", "position": "left"}, {"character_id": "zig", "position": "right"}],
+     "beats": [
+       {"speaker": "bloop", "text": "That last slice of pizza is mine.", "emotion": "smug", "action": "point", "reactor": "zig", "reaction": "shake", "shot": "dolly_in", "sfx": "record_scratch", "emphasis_words": ["mine"]},
+       {"speaker": "zig", "text": "Absolutely not. I called it this morning!", "emotion": "angry", "action": "shake", "reactor": null, "reaction": "idle", "shot": "closeup", "sfx": "none", "emphasis_words": ["morning"]},
+       {"speaker": "bloop", "text": "Then we settle this the only way we know how.", "emotion": "excited", "action": "jump", "reactor": "zig", "reaction": "facepalm", "shot": "wide", "sfx": "boing", "emphasis_words": ["settle"]}
+     ]},
+    {"location": "park", "time_of_day": "sunset", "props": ["bench", "tree"],
+     "characters": [{"character_id": "bloop", "position": "left"}, {"character_id": "zig", "position": "right"}],
+     "beats": [
+       {"speaker": "narrator", "text": "One dance battle later.", "emotion": "neutral", "action": "idle", "reactor": null, "reaction": "idle", "shot": "wide", "sfx": "whoosh", "emphasis_words": ["dance"]},
+       {"speaker": "zig", "text": "Wait. Where is the pizza?", "emotion": "surprised", "action": "spin", "reactor": "bloop", "reaction": "dance", "shot": "orbit", "sfx": "ding", "emphasis_words": ["pizza"]}
+     ]}
+  ]
+}

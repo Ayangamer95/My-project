@@ -1,0 +1,7 @@
+anthropic>=2.14
+pydantic>=2.6
+rich>=13
+edge-tts>=7.0
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+Pillow>=10

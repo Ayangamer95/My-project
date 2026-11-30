@@ -416,3 +416,11 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+## ToonForge
+projects/
+client_secret*.json
+youtube_token.json
+.env
+__pycache__/
+*.pyc

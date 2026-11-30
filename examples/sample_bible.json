@@ -1,0 +1,19 @@
+{
+  "title": "Bloop & Zig", "slug": "bloop-and-zig",
+  "logline": "Two tiny roommates turn every everyday problem into a ridiculous disaster.",
+  "niche": "Animated comedy skits", "format": "shorts", "tone": "chaotic, wholesome, fast",
+  "target_episode_seconds": 40,
+  "palette": {"sky_top": "#5DA9FF", "sky_bottom": "#CDEBFF", "ground": "#7BD389", "accent": "#FF8A3D"},
+  "narrator_voice": "en-US-GuyNeural",
+  "characters": [
+    {"id": "bloop", "name": "Bloop", "personality": "over-confident optimist", "catchphrase": "I have a plan!",
+     "voice": "en-US-AnaNeural", "voice_pitch": "+10Hz", "voice_rate": "+8%", "shape": "bean", "height": 1.0,
+     "body_color": "#FF6B6B", "accent_color": "#FFD93D", "accessory": "hat"},
+    {"id": "zig", "name": "Zig", "personality": "anxious genius", "catchphrase": "This is fine. This is NOT fine.",
+     "voice": "en-US-ChristopherNeural", "voice_pitch": "-5Hz", "voice_rate": "+5%", "shape": "tall", "height": 1.25,
+     "body_color": "#4D96FF", "accent_color": "#222222", "accessory": "glasses"}
+  ],
+  "recurring_gags": ["Bloop's plans always involve a trampoline"],
+  "episode_ideas": ["The pizza heist", "Bloop learns to cook", "Zig's robot", "Moving day", "The haunted fridge", "Space camp", "Talent show", "The big storm"],
+  "channel_description": "Tiny roommates, giant disasters. New episode every day."
+}
