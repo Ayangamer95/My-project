@@ -32,7 +32,7 @@ from .config import settings
 STUDIO = Path(__file__).resolve().parent.parent / "storykit"
 console = Console()
 
-DEFAULT_VOICE = "skghcThhrhzKre1Ny7M7"  # the kit's narrator voice
+DEFAULT_VOICE = "TX3LPaxmHKxFdv7VOQHJ"  # Liam (premade, works on free plans); the kit used skghcThhrhzKre1Ny7M7
 SPEED = 1.15
 TARGET_WPM = 258
 

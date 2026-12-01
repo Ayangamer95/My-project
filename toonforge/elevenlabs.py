@@ -20,10 +20,10 @@ from .models import Word
 API = "https://api.elevenlabs.io/v1"
 MODEL = os.getenv("ELEVENLABS_MODEL", "eleven_multilingual_v2")
 
-# ElevenLabs premade voices (override with voices.json if your account lacks one)
-MALE = ["pNInz6obpgDQGcFmaJgB", "TxGEqnHWrfWFTfGW9XCG", "ErXwobaYiN019PkySvjV", "VR6AewLTigWG4xSOukaG"]
-FEMALE = ["21m00Tcm4TlvDq8ikWAM", "EXAVITQu4vr4xnSDxMaL", "MF3mGyEYCl7XrGTpAxbo", "AZnzlk1XvdvUeBnXmlld"]
-NARRATOR = "onwK4e9ZLuTAKqWW03F9"
+# ElevenLabs premade voices, usable on free plans (override per series with voices.json)
+MALE = ["TX3LPaxmHKxFdv7VOQHJ", "N2lVS1w4EtoT3dr4eOWO", "IKne3meq5aSn9XLyUdCD", "bIHbv24MWmeRgasZH58o"]  # Liam, Callum, Charlie, Will
+FEMALE = ["cgSgspJ2msm6clMCkdW9", "FGY2WhTYpPnrIDTdsKH5", "pFZP5JQG7iQjIQuC4Bku", "hpp4J3VqNfWAUOO0d1Us"]  # Jessica, Laura, Lily, Bella
+NARRATOR = "JBFqnCBsd6RMkjVDRZzb"  # George
 _FEMALE_EDGE = ("Ana", "Aria", "Ava", "Emma", "Jenny", "Michelle", "Sonia", "Maisie", "Natasha")
 
 
