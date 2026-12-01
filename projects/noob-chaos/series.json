@@ -1,0 +1,60 @@
+{
+  "title": "Noob Chaos",
+  "slug": "noob-chaos",
+  "logline": "A noob who can't resist pressing things breaks his blocky world in a new way every episode.",
+  "niche": "Roblox-style chaos comedy shorts",
+  "format": "shorts",
+  "tone": "chaotic, loud, meme-y, replayable",
+  "target_episode_seconds": 35,
+  "palette": {
+    "sky_top": "#5DA9FF",
+    "sky_bottom": "#CDEBFF",
+    "ground": "#7BD389",
+    "accent": "#FF8A3D"
+  },
+  "narrator_voice": "en-US-GuyNeural",
+  "characters": [
+    {
+      "id": "bloop",
+      "name": "Bloop",
+      "personality": "over-confident optimist",
+      "catchphrase": "I have a plan!",
+      "voice": "en-US-AnaNeural",
+      "voice_pitch": "+10Hz",
+      "voice_rate": "+8%",
+      "shape": "bean",
+      "height": 1.0,
+      "body_color": "#FF6B6B",
+      "accent_color": "#FFD93D",
+      "accessory": "hat"
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "personality": "anxious genius",
+      "catchphrase": "This is fine. This is NOT fine.",
+      "voice": "en-US-ChristopherNeural",
+      "voice_pitch": "-5Hz",
+      "voice_rate": "+5%",
+      "shape": "tall",
+      "height": 1.25,
+      "body_color": "#4D96FF",
+      "accent_color": "#222222",
+      "accessory": "glasses"
+    }
+  ],
+  "recurring_gags": [
+    "Bloop's plans always involve a trampoline"
+  ],
+  "episode_ideas": [
+    "The forbidden button",
+    "The forbidden lever",
+    "Don't open the door",
+    "The free admin potion",
+    "The lava rises",
+    "Duck army (Part 2)",
+    "The glitched spawn",
+    "The 1,000,000 coin trap"
+  ],
+  "channel_description": "A noob, a button, and way too much chaos. New short every day."
+}

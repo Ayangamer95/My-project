@@ -1,0 +1,122 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "speaker": "noob",
+   "text": "Hmm... do not press?",
+   "start": 0.35,
+   "end": 2.257,
+   "w0": 0,
+   "w1": 3
+  },
+  {
+   "i": 1,
+   "speaker": "friend",
+   "text": "Bro. Whatever you do, don't touch it.",
+   "start": 2.377,
+   "end": 4.963,
+   "w0": 4,
+   "w1": 10
+  },
+  {
+   "i": 2,
+   "speaker": "noob",
+   "text": "Okay.",
+   "start": 5.063,
+   "end": 5.742,
+   "w0": 11,
+   "w1": 11
+  },
+  {
+   "i": 3,
+   "speaker": "system",
+   "text": "Warning! Noob has activated chaos mode!",
+   "start": 6.992,
+   "end": 10.355,
+   "w0": 12,
+   "w1": 17
+  },
+  {
+   "i": 4,
+   "speaker": "friend",
+   "text": "What have you done?!",
+   "start": 10.455,
+   "end": 11.735,
+   "w0": 18,
+   "w1": 21
+  },
+  {
+   "i": 5,
+   "speaker": "noob",
+   "text": "I think it's a feature!",
+   "start": 13.435,
+   "end": 14.767,
+   "w0": 22,
+   "w1": 26
+  },
+  {
+   "i": 6,
+   "speaker": "system",
+   "text": "Final boss spawned.",
+   "start": 15.667,
+   "end": 17.528,
+   "w0": 27,
+   "w1": 29
+  },
+  {
+   "i": 7,
+   "speaker": "friend",
+   "text": "Run!",
+   "start": 17.628,
+   "end": 18.359,
+   "w0": 30,
+   "w1": 30
+  },
+  {
+   "i": 8,
+   "speaker": "noob",
+   "text": "Wait! I have a plan!",
+   "start": 19.659,
+   "end": 21.174,
+   "w0": 31,
+   "w1": 35
+  },
+  {
+   "i": 9,
+   "speaker": "system",
+   "text": "Congratulations. You are now the server owner.",
+   "start": 22.574,
+   "end": 26.132,
+   "w0": 36,
+   "w1": 42
+  },
+  {
+   "i": 10,
+   "speaker": "friend",
+   "text": "Bro became admin?!",
+   "start": 26.282,
+   "end": 27.719,
+   "w0": 43,
+   "w1": 45
+  },
+  {
+   "i": 11,
+   "speaker": "noob",
+   "text": "First rule...",
+   "start": 27.919,
+   "end": 28.938,
+   "w0": 46,
+   "w1": 47
+  },
+  {
+   "i": 12,
+   "speaker": "noob",
+   "text": "Everyone gets a free duck.",
+   "start": 29.488,
+   "end": 31.003,
+   "w0": 48,
+   "w1": 52
+  }
+ ],
+ "total": 33.603
+}
