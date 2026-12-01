@@ -1,0 +1,185 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "speaker": "noob",
+   "text": "I gave everyone a free duck.",
+   "start": 0.25,
+   "end": 1.87,
+   "w0": 0,
+   "w1": 5
+  },
+  {
+   "i": 1,
+   "speaker": "noob",
+   "text": "Worst. Idea. Ever.",
+   "start": 1.97,
+   "end": 4.008,
+   "w0": 6,
+   "w1": 8
+  },
+  {
+   "i": 2,
+   "speaker": "system",
+   "text": "Warning. Duck population: ten thousand.",
+   "start": 4.458,
+   "end": 7.959,
+   "w0": 9,
+   "w1": 13
+  },
+  {
+   "i": 3,
+   "speaker": "friend",
+   "text": "Bro, they're multiplying!",
+   "start": 8.059,
+   "end": 9.809,
+   "w0": 14,
+   "w1": 16
+  },
+  {
+   "i": 4,
+   "speaker": "noob",
+   "text": "Relax. Ducks are harmless.",
+   "start": 9.959,
+   "end": 11.892,
+   "w0": 17,
+   "w1": 20
+  },
+  {
+   "i": 5,
+   "speaker": "system",
+   "text": "Duck army activated.",
+   "start": 12.792,
+   "end": 14.709,
+   "w0": 21,
+   "w1": 23
+  },
+  {
+   "i": 6,
+   "speaker": "friend",
+   "text": "HARMLESS?!",
+   "start": 14.859,
+   "end": 15.773,
+   "w0": 24,
+   "w1": 24
+  },
+  {
+   "i": 7,
+   "speaker": "boss",
+   "text": "You froze me... and buried me in DUCKS!",
+   "start": 16.973,
+   "end": 20.413,
+   "w0": 25,
+   "w1": 32
+  },
+  {
+   "i": 8,
+   "speaker": "noob",
+   "text": "Okay, that one's fair.",
+   "start": 20.563,
+   "end": 22.0,
+   "w0": 33,
+   "w1": 36
+  },
+  {
+   "i": 9,
+   "speaker": "friend",
+   "text": "Give me that crown! I'm the admin now!",
+   "start": 22.55,
+   "end": 25.084,
+   "w0": 37,
+   "w1": 44
+  },
+  {
+   "i": 10,
+   "speaker": "system",
+   "text": "New admin detected. Chaos level: maximum.",
+   "start": 26.084,
+   "end": 29.669,
+   "w0": 45,
+   "w1": 50
+  },
+  {
+   "i": 11,
+   "speaker": "friend",
+   "text": "Wait. What does that mean?",
+   "start": 29.769,
+   "end": 31.206,
+   "w0": 51,
+   "w1": 55
+  },
+  {
+   "i": 12,
+   "speaker": "system",
+   "text": "Duck King spawned.",
+   "start": 32.506,
+   "end": 34.118,
+   "w0": 56,
+   "w1": 58
+  },
+  {
+   "i": 13,
+   "speaker": "noob",
+   "text": "Look! Two buttons!",
+   "start": 35.218,
+   "end": 36.472,
+   "w0": 59,
+   "w1": 61
+  },
+  {
+   "i": 14,
+   "speaker": "friend",
+   "text": "Undo... and... MORE DUCKS?!",
+   "start": 36.622,
+   "end": 39.731,
+   "w0": 62,
+   "w1": 65
+  },
+  {
+   "i": 15,
+   "speaker": "noob",
+   "text": "Eeny, meeny...",
+   "start": 39.931,
+   "end": 41.211,
+   "w0": 66,
+   "w1": 67
+  },
+  {
+   "i": 16,
+   "speaker": "system",
+   "text": "Converting all ducks... into noobs.",
+   "start": 42.111,
+   "end": 45.502,
+   "w0": 68,
+   "w1": 72
+  },
+  {
+   "i": 17,
+   "speaker": "friend",
+   "text": "Oh no.",
+   "start": 46.602,
+   "end": 47.438,
+   "w0": 73,
+   "w1": 74
+  },
+  {
+   "i": 18,
+   "speaker": "noob",
+   "text": "Oh YES. Noob army!",
+   "start": 47.588,
+   "end": 49.521,
+   "w0": 75,
+   "w1": 78
+  },
+  {
+   "i": 19,
+   "speaker": "boss",
+   "text": "...I quit.",
+   "start": 50.421,
+   "end": 51.535,
+   "w0": 79,
+   "w1": 80
+  }
+ ],
+ "total": 53.935
+}

@@ -75,5 +75,20 @@
   "metal_pipe": {
     "gain": -1,
     "lead": 0.11
+  },
+  "duck_swarm": {
+    "gain": -2
+  },
+  "thunder": {
+    "gain": 0
+  },
+  "choir_sting": {
+    "gain": -1
+  },
+  "power_up": {
+    "gain": -2
+  },
+  "deep_horn": {
+    "gain": 0
   }
 }
