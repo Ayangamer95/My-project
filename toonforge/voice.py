@@ -18,7 +18,7 @@ SCENE_LEAD_IN = 0.35  # seconds of silence before the first line of a scene
 BEAT_GAP = 0.18  # breathing room after each line
 LONG_ACTIONS = {"jump": 0.35, "fall": 0.5, "spin": 0.3, "walk_out": 0.6, "dance": 0.4}
 TRANSITION = 0.35
-TTS_MODE = os.getenv("TOONFORGE_TTS", "auto")  # auto | edge | espeak | silent
+TTS_MODE = os.getenv("TOONFORGE_TTS", "auto")  # auto | elevenlabs | edge | espeak | silent
 _warned: set[str] = set()
 
 
@@ -42,9 +42,24 @@ async def _edge_tts(text: str, voice: str, rate: str, pitch: str, mp3: Path) -> 
     return words
 
 
-def _speak(text: str, voice: str, rate: str, pitch: str, wav: Path) -> list[Word]:
+def _speak(text: str, voice: str, rate: str, pitch: str, wav: Path, eleven_voice: str | None = None) -> list[Word]:
     """Synthesize one line to a 48 kHz mono wav and return word timings."""
     mode = TTS_MODE
+    if eleven_voice and mode in ("auto", "elevenlabs") and "elevenlabs" not in _warned:
+        from . import elevenlabs
+
+        mp3 = wav.with_suffix(".mp3")
+        try:
+            speed = 1.0 + int(rate.replace("%", "").replace("+", "") or 0) / 100
+            words = elevenlabs.tts(text, eleven_voice, mp3, speed)
+            _run([settings.ffmpeg_bin, "-y", "-v", "error", "-i", str(mp3), "-ar", "48000", "-ac", "1", str(wav)])
+            mp3.unlink(missing_ok=True)
+            return words or _spread_words(text, _duration(wav))
+        except Exception as exc:
+            if mode == "elevenlabs":
+                raise
+            _warned.add("elevenlabs")
+            print(f"  ! ElevenLabs unavailable ({exc}); falling back to free voices")
     if mode == "auto" and "edge" in _warned:
         mode = "espeak" if shutil.which("espeak-ng") else "silent"
     if mode in ("auto", "edge"):
@@ -138,6 +153,11 @@ def mouth_envelope(wav: Path, fps: int) -> list[float]:
 def synthesize(bible: SeriesBible, script: EpisodeScript, out_dir: Path) -> Timeline:
     out_dir.mkdir(parents=True, exist_ok=True)
     chars = {c.id: c for c in bible.characters}
+    eleven = None
+    if TTS_MODE in ("auto", "elevenlabs") and os.getenv("ELEVENLABS_API_KEY"):
+        from . import elevenlabs
+
+        eleven = elevenlabs.voice_map(bible, settings.projects_dir / bible.slug)
     width, height = settings.resolution(bible.format)
     fps = settings.fps
     scenes: list[TimedScene] = []
@@ -155,7 +175,8 @@ def synthesize(bible: SeriesBible, script: EpisodeScript, out_dir: Path) -> Time
             if wav.exists() and words_file.exists():
                 words = [Word(**w) for w in json.loads(words_file.read_text())]
             else:
-                words = _speak(beat.text, voice, rate, pitch, wav)
+                ev = eleven.get(beat.speaker if c else "narrator") if eleven else None
+                words = _speak(beat.text, voice, rate, pitch, wav, ev)
             words_file.write_text(json.dumps([w.model_dump() for w in words]))
             dur = _duration(wav)
             mouth = mouth_envelope(wav, fps) if not _is_silent(wav) else _fake_mouth(words, fps)
