@@ -58,8 +58,10 @@ for i in ids:
             sc.render.filepath = os.path.join(vdir, "preview", f"still_{i:02d}_{t:.2f}.png")
             bpy.ops.render.render(write_still=True)
         elif mode == "final":
-            S = V.build(i, samples=samples or 24, pct=100)
+            S = V.build(i, samples=samples or 24, pct=int(os.environ.get("STORYKIT_PCT", "100")))
             sc = bpy.context.scene
+            if os.environ.get("STORYKIT_NOBLUR"):
+                sc.render.use_motion_blur = False
             sc.render.filepath = os.path.join(vdir, "frames", "")
             bpy.ops.wm.save_as_mainfile(filepath=os.path.join(vdir, "blend", f"shot_{i:02d}.blend"), copy=True)
             bpy.ops.render.render(animation=True)

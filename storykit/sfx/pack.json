@@ -50,5 +50,30 @@
   },
   "splat": {
     "gain": -2
+  },
+  "heartbeat": {
+    "gain": 0
+  },
+  "vine_boom": {
+    "gain": 2,
+    "lead": 0.32
+  },
+  "bass_drop": {
+    "gain": 0
+  },
+  "duck_quack": {
+    "gain": 2,
+    "lead": 0.57
+  },
+  "horror_sting": {
+    "gain": 0
+  },
+  "record_scratch": {
+    "gain": -1,
+    "lead": 0.3
+  },
+  "metal_pipe": {
+    "gain": -1,
+    "lead": 0.11
   }
 }
