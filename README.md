@@ -78,6 +78,35 @@ python -m toonforge upload bloop-and-zig 3 --privacy public
 
 Global flags: `--quality preview|final` and `--style toon|soft` (cel-shaded, or a softer Pixar-like look).
 
+## Roblox-style story shorts (bundled Story Kit)
+
+`python -m toonforge start --roblox` makes a second kind of series: blocky Roblox-style story Shorts
+("I sneezed in class and teleported into a plane!" / "In this world, every time you sneeze, you teleport").
+It runs on the **Roblox Story Kit** in `storykit/`, with its characters, sets, faces, 40+ sound effects
+and a playbook of pacing rules taken from popular videos. ToonForge adds niche research, episode memory,
+voices, automatic shot writing and repair, and the YouTube upload.
+
+| Step | What happens |
+|---|---|
+| Niches → series | Same as above, steered to "In this world, X makes you Y" story ideas. |
+| Story | Claude writes a 300–400 word first-person narration that follows the playbook (hook, rule, examples, "But", escalation, "Then I noticed something", payoff). You approve it or ask for a rewrite. |
+| Voice | ElevenLabs narrator (falls back to free voices). The kit speeds it up, cuts silences and lands on 258 wpm. ElevenLabs' word timings are used directly, so the 1.5 GB Whisper model isn't needed. |
+| Shots | Claude writes `shots.py` (Blender code, ~50–70 fast cuts keyed to word positions) from the kit's API and its worked example. Every shot is test-built in Blender, and any errors go back to Claude to fix (up to 3 rounds). |
+| Visual check | Previews of every shot go on a contact sheet. Claude looks at it and fixes hidden faces, blocked lenses or cameras stuck inside walls. Skip this with `--no-review`. |
+| Render + finish | Full render, then the kit mixes SFX on every cue, adds ducked music and one-word captions. The result is copied to the episode folder with a thumbnail and uploaded like the other style. |
+
+Needs **Blender 5.x** (5.2 tested). Point `BLENDER_BIN` (or `BLENDER5_BIN`) at it. `pip install numpy`.
+Optional: `ELEVENLABS_STORY_VOICE` (default: the kit's narrator voice) and `ELEVENLABS_STORY_MODEL`.
+
+```bash
+python -m toonforge start --roblox                       # niches → pick → series → episode 1
+python -m toonforge episode <series> --premise "hiccups make you shrink"
+```
+
+Cost per episode: about 2,000 ElevenLabs credits, plus Claude for the story, shots and repairs (roughly $1–3).
+Rendering takes about an hour for 70–90 s on a gaming-laptop GPU and is much slower without one.
+The kit's two sample videos are in `storykit/videos/`. See `storykit/KIT_GUIDE.md` for the kit's own tools.
+
 ## Render speed
 
 ToonForge uses EEVEE, Blender's real-time engine. With a GPU, a 45-second Short takes a few minutes.

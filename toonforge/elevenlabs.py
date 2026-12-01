@@ -51,14 +51,14 @@ def voice_map(bible, series_root: Path | None) -> dict[str, str]:
     return mapping
 
 
-def tts(text: str, voice_id: str, mp3: Path, speed: float = 1.0) -> list[Word]:
+def tts(text: str, voice_id: str, mp3: Path, speed: float = 1.0, model: str | None = None) -> list[Word]:
     """Generate speech and return word timings from ElevenLabs' character alignment."""
     key = api_key()
     if not key:
         raise ElevenLabsError("ELEVENLABS_API_KEY is not set")
     body = {
         "text": text,
-        "model_id": MODEL,
+        "model_id": model or MODEL,
         "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "speed": max(0.7, min(1.2, speed))},
     }
     req = urllib.request.Request(

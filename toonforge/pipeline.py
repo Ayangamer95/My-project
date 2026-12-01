@@ -46,6 +46,17 @@ class Series:
         return cls(root)
 
     @property
+    def style(self) -> str:
+        f = self.root / "settings.json"
+        return json.loads(f.read_text()).get("style", "toon") if f.exists() else "toon"
+
+    def set_style(self, style: str) -> None:
+        (self.root / "settings.json").write_text(json.dumps({"style": style}))
+
+    def kit_slug(self, number: int) -> str:
+        return f"{self.root.name}-ep{number:03d}"
+
+    @property
     def bible(self) -> SeriesBible:
         return SeriesBible.model_validate_json((self.root / "series.json").read_text())
 
@@ -63,14 +74,17 @@ class Series:
     def history(self) -> list[dict]:
         out = []
         for n in self.episodes():
-            s = self.script(n)
-            out.append({"episode": n, "title": s.episode_title, "summary": s.summary})
+            s = self.raw_script(n)
+            out.append({"episode": n, "title": s["episode_title"], "summary": s["summary"]})
         return out
+
+    def raw_script(self, number: int) -> dict:
+        return json.loads((self.episode_dir(number) / "script.json").read_text())
 
     def script(self, number: int) -> EpisodeScript:
         return EpisodeScript.model_validate_json((self.episode_dir(number) / "script.json").read_text())
 
-    def save_script(self, number: int, script: EpisodeScript) -> None:
+    def save_script(self, number: int, script) -> None:
         d = self.episode_dir(number)
         d.mkdir(parents=True, exist_ok=True)
         (d / "script.json").write_text(script.model_dump_json(indent=2))
@@ -117,24 +131,58 @@ def produce(series: Series, number: int, *, style: str = "toon", force: bool = F
     return {"video": video, "thumbnail": thumb}
 
 
+def produce_story(series: Series, number: int, *, review: bool = True) -> dict[str, Path]:
+    """Roblox-style story short via the bundled story kit."""
+    from . import storykit
+    from .storykit import StoryScript
+
+    storykit.ensure_ready()
+    story = StoryScript.model_validate(series.raw_script(number))
+    slug = series.kit_slug(number)
+    d = series.episode_dir(number)
+    console.print("[bold]1/5[/] Voice (speed-up, silence cut, word timing)…")
+    st = storykit.make_voice(slug, story.narration)
+    console.print(f"     {st['words']} words · {st['seconds']}s · {st['wpm']} wpm · {st['first15']} words in first 15s")
+    console.print("[bold]2/5[/] Writing the shots (Blender code) and test-building every shot…")
+    storykit.write_shots(slug, story)
+    problems = storykit.check_shots(slug)
+    if problems:
+        storykit.repair_shots(slug, problems)
+    if review and not (storykit.video_dir(slug) / "out" / "final.mp4").exists():
+        console.print("[bold]3/5[/] Preview + visual check…")
+        storykit.visual_review(slug)
+    console.print("[bold]4/5[/] Final render + finish (SFX, music, captions)…")
+    music = audio.pick_music(st["seconds"] + 2, d, seed=number)
+    final = storykit.render_and_finish(slug, music)
+    video = d / "episode.mp4"
+    if not video.exists():
+        shutil.copyfile(final, video)
+    console.print("[bold]5/5[/] Thumbnail…")
+    thumb = d / "thumbnail.jpg"
+    if not thumb.exists():
+        still = storykit.thumbnail_still(slug, d / "thumb_still.png")
+        thumbnail.compose(still, story.thumbnail_text, series.bible.palette.accent, thumb, True)
+    return {"video": video, "thumbnail": thumb}
+
+
 def upload_episode(series: Series, number: int, *, privacy: str = "private", publish_at: str | None = None) -> dict:
     from . import uploader
 
-    bible, script = series.bible, series.script(number)
+    bible, script = series.bible, series.raw_script(number)
     d = series.episode_dir(number)
     done = d / "upload.json"
     if done.exists():
         return json.loads(done.read_text())
     result = uploader.upload(
         d / "episode.mp4",
-        title=script.youtube_title,
-        description=f"{script.description}\n\n{bible.title} · Episode {number}",
-        tags=script.tags,
+        title=script["youtube_title"],
+        description=f"{script['description']}\n\n{bible.title} · Episode {number}",
+        tags=script["tags"],
         thumbnail=d / "thumbnail.jpg",
         privacy=privacy,
         publish_at=publish_at,
         playlist=(bible.title, bible.channel_description),
-        shorts=bible.format == "shorts",
+        shorts=bible.format == "shorts" or series.style == "roblox",
     )
     uploader.save_result(result, done)
     return result

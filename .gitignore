@@ -424,3 +424,15 @@ youtube_token.json
 .env
 __pycache__/
 *.pyc
+
+## Story kit working files (keep the two bundled example videos)
+storykit/config.json
+storykit/music/
+storykit/videos/*
+!storykit/videos/laugh_float/
+!storykit/videos/sneeze_teleport/
+storykit/videos/*/preview/
+storykit/videos/*/frames/
+storykit/videos/*/blend/
+storykit/videos/*/out/
+storykit/videos/*/render_log_*

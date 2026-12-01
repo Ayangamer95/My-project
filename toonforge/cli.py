@@ -53,6 +53,12 @@ def show_bible(b) -> None:
     console.print(t)
 
 
+def show_story(s) -> None:
+    words = len(s.narration.split())
+    console.print(Panel(f"[bold]{s.youtube_title}[/]\nThumbnail: {s.thumbnail_text}   [dim]{words} words · "
+                        f"{s.beat_notes}[/]\n\n{s.narration}", title=s.episode_title, border_style="green"))
+
+
 def show_script(s) -> None:
     console.print(Panel(f"[bold]{s.youtube_title}[/]\nHook: {s.hook_text}   Thumbnail: {s.thumbnail_text}",
                         title=s.episode_title, border_style="green"))
@@ -84,18 +90,28 @@ def pick_niche(interest: str):
                                monetization_notes="", example_episode_hooks=[])
 
 
-def make_series(niche):
+ROBLOX_NOTES = (
+    "This is a ROBLOX-STYLE STORY series made with blocky R6-style characters: 9:16 Shorts, 60-120s, narrated in "
+    "first person by Eddie (13). Every episode is 'In this world, [everyday thing] makes you [impossible result]'. "
+    "Make episode_ideas such one-line rule shells. Characters: Eddie plus recurring side characters."
+)
+
+
+def make_series(niche, roblox: bool = False):
     from . import writer
     from .pipeline import Series
 
     notes = ""
     while True:
         with console.status("Designing the series and characters…"):
-            bible = writer.create_bible(niche, notes)
+            bible = writer.create_bible(niche, (ROBLOX_NOTES + " " + notes) if roblox else notes)
+        if roblox:
+            bible.format = "shorts"
         show_bible(bible)
         ans = Prompt.ask("Keep this series? [bold]y[/]es / [bold]r[/]edo with notes", choices=["y", "r"], default="y")
         if ans == "y":
             series = Series.create(bible, niche)
+            series.set_style("roblox" if roblox else "toon")
             console.print(f"Saved series to [bold]{series.root}[/]")
             return series
         notes = Prompt.ask("What should change?")
@@ -106,10 +122,16 @@ def make_episode(series, args) -> None:
 
     number = series.next_number()
     premise, notes = args.premise or "", ""
+    roblox = series.style == "roblox"
     while True:
         with console.status(f"Writing episode {number}…"):
-            script = writer.write_episode(series.bible, number, series.history(), premise, notes)
-        show_script(script)
+            if roblox:
+                from . import storykit
+
+                script = storykit.write_story(series.bible, number, series.history(), premise, notes)
+            else:
+                script = writer.write_episode(series.bible, number, series.history(), premise, notes)
+        show_story(script) if roblox else show_script(script)
         if args.yes:
             break
         ans = Prompt.ask("Produce this? [bold]y[/]es / [bold]r[/]ewrite with notes / [bold]q[/]uit",
@@ -126,7 +148,10 @@ def make_episode(series, args) -> None:
 def produce_and_upload(series, number: int, args, publish_at: str | None = None) -> None:
     from . import pipeline
 
-    out = pipeline.produce(series, number, style=args.style, force=getattr(args, "force", False))
+    if series.style == "roblox":
+        out = pipeline.produce_story(series, number, review=not getattr(args, "no_review", False))
+    else:
+        out = pipeline.produce(series, number, style=args.style, force=getattr(args, "force", False))
     console.print(Panel(f"Video: [bold]{out['video']}[/]\nThumbnail: [bold]{out['thumbnail']}[/]",
                         title=f"Episode {number} ready", border_style="green"))
     if not args.upload:
@@ -143,8 +168,12 @@ def produce_and_upload(series, number: int, args, publish_at: str | None = None)
 # ------------------------------------------------------------------ commands
 
 def cmd_start(args) -> None:
-    niche = pick_niche(args.interest or Prompt.ask("Any topic/interest to focus on? (enter to skip)", default=""))
-    series = make_series(niche)
+    interest = args.interest or Prompt.ask("Any topic/interest to focus on? (enter to skip)", default="")
+    if args.roblox:
+        interest = ("Roblox-style animated story shorts ('In this world, X makes you Y', first-person narrator). "
+                    + interest).strip()
+    niche = pick_niche(interest)
+    series = make_series(niche, roblox=args.roblox)
     if Confirm.ask("Make episode 1 now?", default=True):
         make_episode(series, args)
 
@@ -229,9 +258,11 @@ def main(argv: list[str] | None = None) -> None:
         sp.add_argument("--schedule", help="publish time, RFC 3339 UTC e.g. 2026-12-01T17:00:00Z")
         sp.add_argument("--yes", action="store_true", help="don't ask for approvals")
         sp.add_argument("--force", action="store_true", help="redo every production step")
+        sp.add_argument("--no-review", action="store_true", help="roblox style: skip Claude's preview check")
 
     sp = sub.add_parser("start", help="find viral niches, pick one, create a series, make episode 1")
     sp.add_argument("--interest", help="optional topic to steer the niche research")
+    sp.add_argument("--roblox", action="store_true", help="Roblox-style story shorts (bundled story kit, Blender 5)")
     sp.add_argument("--premise", help="optional premise for episode 1")
     prod_flags(sp)
     sp.set_defaults(func=cmd_start)
